@@ -20,6 +20,11 @@
    Por quê: a data ao lado do botão só vale se acompanhar o arquivo; uma data que não expira
    quando o patch muda diria "atualizado em" uma coisa que já não é a que se baixa. */
 export const DIARIO = {
+  'genpei-touma-den': [
+    { data:"2026-12-01", versao:"BETA v0.1 build 1", idiomas:["en"], md5:{"en": "a76dfe88"},
+      titulo:{"pt": "Genpei Touma Den: Computer Boardgame sai em beta, todo em inglês", "en": "Genpei Touma Den: Computer Boardgame is out in beta, all in English", "es": "Genpei Touma Den: Computer Boardgame sale en beta, todo en inglés"},
+      texto:{"pt": "Menus, cartas, diálogos e a tela de números do tabuleiro estão em inglês, com a tela do Patch Clan antes do título. O patch sai pelo Patreon.", "en": "Menus, cards, dialogue and the board's number screens are in English, with the Patch Clan screen before the title. The patch is out on Patreon.", "es": "Menús, cartas, diálogos y las pantallas de números del tablero están en inglés, con la pantalla de Patch Clan antes del título. El parche sale por Patreon."} },
+  ],
   'digimon-xros-wars-blue': [
     { data:"2026-11-09", versao:"BETA v0.1", idiomas:["en"], md5:{"en": "4f956329"},
       titulo:{"pt": "Nomes oficiais dos jogos de Digimon em inglês", "en": "Official names from the English Digimon games", "es": "Nombres oficiales de los juegos de Digimon en inglés"},
