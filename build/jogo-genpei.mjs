@@ -15,6 +15,7 @@ export const GENPEI = {
   categoria: bi('Tradução', 'Translation', 'Traducción'),
   nivel: 'beta',
   capa: 'genpei-touma-den/00-capa.jpg',
+  patreon: 'https://www.patreon.com/patchclan/posts/genpei-touma-den-176970404',
   linha: bi('O Genpei da Namco em tabuleiro, com o Famicom de juiz: peças no mapa, cartas na mão e o rei do inferno avisando que mentiroso perde a língua.',
             'Namco\'s Genpei as a board game, the Famicom as referee: pieces on the map, cards in hand, and the king of hell warning that liars lose their tongues.',
             'El Genpei de Namco en tablero, la Famicom de árbitro: piezas en el mapa, cartas en la mano y un rey del infierno que arranca la lengua al mentiroso.'),
