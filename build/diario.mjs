@@ -20,6 +20,11 @@
    Por quê: a data ao lado do botão só vale se acompanhar o arquivo; uma data que não expira
    quando o patch muda diria "atualizado em" uma coisa que já não é a que se baixa. */
 export const DIARIO = {
+  'dragon-ball-z-super-gokuden-kakusei-hen': [
+    { data:"2026-12-02", versao:"BETA v0.1", idiomas:["pt"], md5:{"pt": "187533e8"},
+      titulo:{"pt": "Dragon Ball Z: Super Gokuden — Kakusei-hen sai em beta, todo em português", "en": "Dragon Ball Z: Super Gokuden — Kakusei-hen is out in beta, in Portuguese", "es": "Dragon Ball Z: Super Gokuden — Kakusei-hen sale en beta, en portugués"},
+      texto:{"pt": "Diálogos, menus, golpes e escolhas do cartucho estão em português, com a dublagem brasileira nos nomes e uma fonte com acentos. A tela do Patch Clan abre antes do título. O patch sai pelo Patreon.", "en": "Dialogue, menus, attacks and choices are in Portuguese, with names from the Brazilian dub and an accented font. The Patch Clan screen opens before the title. The patch comes through Patreon.", "es": "Diálogos, menús, ataques y elecciones están en portugués, con los nombres del doblaje brasileño y una fuente con acentos. La pantalla del Patch Clan se abre antes del título. El parche sale por Patreon."}},
+  ],
   'genpei-touma-den': [
     { data:"2026-12-01", versao:"BETA v0.1 build 1", idiomas:["en"], md5:{"en": "a76dfe88"},
       titulo:{"pt": "Genpei Touma Den: Computer Boardgame sai em beta, todo em inglês", "en": "Genpei Touma Den: Computer Boardgame is out in beta, all in English", "es": "Genpei Touma Den: Computer Boardgame sale en beta, todo en inglés"},

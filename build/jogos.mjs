@@ -42,6 +42,7 @@ import { DARK_KINGDOM } from './jogo-darkkingdom.mjs';
 import { DIGIMON_BLUE, DIGIMON_RED } from './jogo-digimon.mjs';
 import { RAHMENMAN } from './jogo-rahmenman.mjs';
 import { GENPEI } from './jogo-genpei.mjs';
+import { KAKUSEI } from './jogo-kakusei.mjs';
 
 /* Só a ordem de apelo ao público. O estado NÃO se declara aqui. */
 
@@ -73,7 +74,8 @@ const APELO = [
   SEPTENTRION  /* 27/10/2026, beta v0.1 EN/PT/ES (traduzida direto do japonês); vai por DESDE */,
   DARK_KINGDOM /* 11/11/2026, beta v0.1 EN/PT/ES (traduzida direto do japonês); vai por DESDE */,
   RAHMENMAN /* 07/11/2026, beta v0.9 EN/PT/ES (builds b356bb9a/7bbca364/7af31090); vai por DESDE */,
-  GENPEI /* 01/12/2026, beta v0.1 EN (build c2affae4, IPS a76dfe88); vai por DESDE */
+  GENPEI /* 01/12/2026, beta v0.1 EN (build c2affae4, IPS a76dfe88); vai por DESDE */,
+  KAKUSEI /* 02/12/2026, beta v0.1 PT (build 43830497, IPS 187533e8); vai por DESDE */
 ];
 
 const POSTO = { release: 0, beta: 1, alfa: 2 };
@@ -102,6 +104,7 @@ const DESDE = {
   'magic-knight-rayearth-2':       '2026-09-19T06:17',
   'yu-yu-hakusho-gaiden':          '2026-09-18T23:31',
   /* beta */
+  'dragon-ball-z-super-gokuden-kakusei-hen': '2026-12-02T22:50',
   'genpei-touma-den':              '2026-12-01T18:17',
   'dark-kingdom':                  '2026-11-11T06:10',
   'tatakae-ramenman':              '2026-11-07T12:00',
