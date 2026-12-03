@@ -31,7 +31,7 @@ export const KAKUSEI = {
   },
   numeros: [],
   grupos: [],
-  patch: { versoes: { en: null, pt: { arquivo: 'dragon-ball-z-super-gokuden-kakusei-hen-pt.ips' }, es: null }, rom: 'Dragon Ball Z - Super Gokuu Den - Kakusei Hen (Japan).sfc', rom_md5: '8502a3e5c0fdc56b6495a644aca54413' },
+  patch: { versoes: { en: null, pt: { arquivo: 'dragon-ball-z-super-gokuden-kakusei-hen-pt.ips' }, es: { arquivo: 'dragon-ball-z-super-gokuden-kakusei-hen-es.ips' } }, rom: 'Dragon Ball Z - Super Gokuu Den - Kakusei Hen (Japan).sfc', rom_md5: '8502a3e5c0fdc56b6495a644aca54413' },
   fotos: [
     { f: 'kakusei/01-titulo.png', t: bi('Tela de título', 'Title screen', 'Pantalla de título'),
       c: bi('O título redesenhado em português, SUPER GOKUDEN / DESPERTAR, com o katakana ドラゴンボール do logo mantido, o Goku e o Gohan.',
