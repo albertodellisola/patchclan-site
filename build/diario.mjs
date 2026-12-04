@@ -21,6 +21,9 @@
    quando o patch muda diria "atualizado em" uma coisa que já não é a que se baixa. */
 export const DIARIO = {
   'dragon-ball-z-super-gokuden-kakusei-hen': [
+    { data:"2026-12-04", versao:"BETA v0.2", idiomas:["pt"], md5:{"pt": "2754d577"},
+      titulo:{"pt": "Kakusei-hen em português: beta atualizado, com o texto revisado", "en": "Kakusei-hen in Portuguese: beta updated, with the revised text", "es": "Kakusei-hen en portugués: beta actualizado, con el texto revisado"},
+      texto:{"pt": "O patch em português traz o texto revisado e as caixas de diálogo reorganizadas. Quem já baixou pode aplicar o arquivo novo no mesmo link.", "en": "The Portuguese patch brings the revised text and reorganized dialogue boxes. If you already downloaded it, apply the new file from the same link.", "es": "El parche en portugués trae el texto revisado y los cuadros de diálogo reorganizados. Quien ya lo descargó puede aplicar el archivo nuevo desde el mismo enlace."} },
     { data:"2026-12-04", versao:"BETA v0.1", idiomas:["en"], md5:{"en": "15327705"},
       titulo:{"pt": "Dragon Ball Z: Super Gokuden — Kakusei-hen sai em beta, todo em inglês", "en": "Dragon Ball Z: Super Gokuden — Kakusei-hen is out in beta, in English", "es": "Dragon Ball Z: Super Gokuden — Kakusei-hen sale en beta, todo en inglés"},
       texto:{"pt": "Diálogos, menus, golpes e escolhas do cartucho estão em inglês, com uma fonte de largura variável. A tela do Patch Clan abre antes do título. O patch sai pelo Patreon.", "en": "Dialogue, menus, attacks and choices are in English, with a variable-width font. The Patch Clan screen opens before the title. The patch comes through Patreon.", "es": "Diálogos, menús, ataques y elecciones están en inglés, con una fuente de ancho variable. La pantalla del Patch Clan se abre antes del título. El parche sale por Patreon."} },
