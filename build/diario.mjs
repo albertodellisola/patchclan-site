@@ -21,6 +21,9 @@
    quando o patch muda diria "atualizado em" uma coisa que já não é a que se baixa. */
 export const DIARIO = {
   'dragon-ball-z-super-gokuden-kakusei-hen': [
+    { data:"2026-12-04", versao:"BETA v0.2", idiomas:["es"], md5:{"es": "aba471d8"},
+      titulo:{"pt": "Kakusei-hen em espanhol: beta atualizado, com o texto revisado", "en": "Kakusei-hen in Spanish: beta updated, with the revised text", "es": "Kakusei-hen en español: beta actualizado, con el texto revisado"},
+      texto:{"pt": "O patch em espanhol traz o texto revisado e as caixas de diálogo reorganizadas. Quem já baixou pode aplicar o arquivo novo no mesmo link.", "en": "The Spanish patch brings the revised text and reorganized dialogue boxes. If you already downloaded it, apply the new file from the same link.", "es": "El parche en español trae el texto revisado y los cuadros de diálogo reorganizados. Quien ya lo descargó puede aplicar el archivo nuevo desde el mismo enlace."} },
     { data:"2026-12-04", versao:"BETA v0.2", idiomas:["pt"], md5:{"pt": "2754d577"},
       titulo:{"pt": "Kakusei-hen em português: beta atualizado, com o texto revisado", "en": "Kakusei-hen in Portuguese: beta updated, with the revised text", "es": "Kakusei-hen en portugués: beta actualizado, con el texto revisado"},
       texto:{"pt": "O patch em português traz o texto revisado e as caixas de diálogo reorganizadas. Quem já baixou pode aplicar o arquivo novo no mesmo link.", "en": "The Portuguese patch brings the revised text and reorganized dialogue boxes. If you already downloaded it, apply the new file from the same link.", "es": "El parche en portugués trae el texto revisado y los cuadros de diálogo reorganizados. Quien ya lo descargó puede aplicar el archivo nuevo desde el mismo enlace."} },
