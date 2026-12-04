@@ -37,6 +37,11 @@ export const DIARIO = {
       titulo:{"pt": "Dragon Ball Z: Super Gokuden — Kakusei-hen sai em beta, todo em português", "en": "Dragon Ball Z: Super Gokuden — Kakusei-hen is out in beta, in Portuguese", "es": "Dragon Ball Z: Super Gokuden — Kakusei-hen sale en beta, en portugués"},
       texto:{"pt": "Diálogos, menus, golpes e escolhas do cartucho estão em português, com a dublagem brasileira nos nomes e uma fonte com acentos. A tela do Patch Clan abre antes do título. O patch sai pelo Patreon.", "en": "Dialogue, menus, attacks and choices are in Portuguese, with names from the Brazilian dub and an accented font. The Patch Clan screen opens before the title. The patch comes through Patreon.", "es": "Diálogos, menús, ataques y elecciones están en portugués, con los nombres del doblaje brasileño y una fuente con acentos. La pantalla del Patch Clan se abre antes del título. El parche sale por Patreon."}},
   ],
+  'yu-yu-hakusho-2': [
+    { data:"2026-12-04", versao:"BETA v0.1 build 41", idiomas:["en","pt","es"], md5:{"en": "b08f3d8e", "pt": "4650398f", "es": "8ba801e3"},
+      titulo:{"pt": "Yu Yu Hakusho 2: Kakutou no Shou sai em beta, em inglês, português e espanhol", "en": "Yu Yu Hakusho 2: Kakutou no Shou is out in beta, in English, Portuguese and Spanish", "es": "Yu Yu Hakusho 2: Kakutou no Shou sale en beta, en inglés, portugués y español"},
+      texto:{"pt": "Diálogos, menus, golpes e nomes do HUD estão traduzidos nos três idiomas, com a tela do Patch Clan antes do título. O patch sai pelo Patreon.", "en": "Dialogue, menus, attacks and HUD names are translated in all three languages, with the Patch Clan screen before the title. The patch is available on Patreon.", "es": "Diálogos, menús, golpes y nombres del HUD están traducidos en los tres idiomas, con la pantalla de Patch Clan antes del título. El parche sale por Patreon."} }
+  ],
   'genpei-touma-den': [
     { data:"2026-12-01", versao:"BETA v0.1 build 1", idiomas:["en"], md5:{"en": "a76dfe88"},
       titulo:{"pt": "Genpei Touma Den: Computer Boardgame sai em beta, todo em inglês", "en": "Genpei Touma Den: Computer Boardgame is out in beta, all in English", "es": "Genpei Touma Den: Computer Boardgame sale en beta, todo en inglés"},
