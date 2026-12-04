@@ -67,7 +67,21 @@
   "original": "mkr2-hack/rom/original.gg",
   "formato": "ips",
   "md5_original": "b19256c6716147a9744f5bd528f14450",
-  "traduzida": "mkr2-hack/build/final_en.gg"
+  "traduzida": "mkr2-hack/build/rel2311b_en_v1.6_23e6c70e.gg"
+ },
+ "magic-knight-rayearth-2-es": {
+  "projeto": "mkr2-hack",
+  "original": "mkr2-hack/rom/original.gg",
+  "formato": "ips",
+  "md5_original": "b19256c6716147a9744f5bd528f14450",
+  "traduzida": "mkr2-hack/build/rel2311b_es_v1.0_96b9fed7.gg"
+ },
+ "magic-knight-rayearth-2-pt": {
+  "projeto": "mkr2-hack",
+  "original": "mkr2-hack/rom/original.gg",
+  "formato": "ips",
+  "md5_original": "b19256c6716147a9744f5bd528f14450",
+  "traduzida": "mkr2-hack/build/rel2311b_pt_v1.0_8cc6ab35.gg"
  },
  "tom-sawyer-en": {
   "projeto": "tom-hack",
