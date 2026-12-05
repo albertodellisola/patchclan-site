@@ -14,7 +14,7 @@ export const YYH2 = {
   sistema: 'Super Famicom', mapper: 'LoROM FastROM · 2 MB · sem SRAM (não há save)',
   categoria: bi('Tradução', 'Translation', 'Traducción'),
   nivel: 'beta',
-  capa: 'yyh2/00-capa.png',
+  capa: 'yyh2/00-capa-patreon.jpg',
   linha: bi('Yu Yu Hakusho 2 (Super Famicom), um jogo de luta cuja caixa de texto lia 11 caracteres por linha; com a fonte nova cabem cerca de 30 letras.',
             'Yu Yu Hakusho 2 (Super Famicom), a fighting game whose text box held 11 characters a line; with the new font about 30 letters fit.',
             'Yu Yu Hakusho 2 (Super Famicom), un juego de lucha cuya caja de texto admitía 11 caracteres por línea; con la fuente nueva caben unas 30 letras.'),
