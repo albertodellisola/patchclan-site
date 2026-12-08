@@ -148,7 +148,33 @@
         : '<a class="bt" href="'+pastaPatch(g)+'/'+e(v.arquivo)+'" download>&#9654; '+L({pt:'Baixar o patch',en:'Download the patch',es:'Descargar el parche'})+'</a>') +
       '</div></div>';
   }
-  function gradeIdiomas(versoes, pasta, tipo, destino, nota){
+  /* UMA VERSÃO POR CONSOLE (ficha `patch.consoles`, 08/12/2026): disco que só dá boot no console da região
+     dele. Release: um botão por console, cada um baixa o seu arquivo. Beta/alfa: a lista dos consoles e o
+     botão do Patreon, onde estão os links (o arquivo de beta nunca sai do site). */
+  function nomeConsole(g, id){
+    var c = ((g.patch||{}).consoles||[]).filter(function(x){ return x.id === id; })[0];
+    return c ? c.nome : id;
+  }
+  function blocoConsoles(g, v, pasta, destino){
+    if (!g || !v.consoles) return '';
+    var tit = '<p class="cons-tit">'+L({pt:'Seu console',en:'Your console',es:'Tu consola'})+'</p>';
+    if (destino) {
+      return '<div class="consoles">'+tit+'<ul class="cons-lista">' + v.consoles.map(function(c){
+          return '<li>'+L(nomeConsole(g, c.id))+'</li>'; }).join('') + '</ul>' +
+        '<p class="cons-nota">'+L({pt:'As três versões estão no Patreon.',en:'All three versions are on Patreon.',
+                                  es:'Las tres versiones están en Patreon.'})+'</p></div>';
+    }
+    return '<div class="consoles">'+tit + v.consoles.map(function(c){
+      return '<a class="bt cons" href="'+pasta+'/'+e(c.arquivo)+'" download>▶ '+L(nomeConsole(g, c.id))+'</a>';
+    }).join('') + '</div>';
+  }
+  function ajudaConsoles(g){
+    var a = (g.patch||{}).ajuda_consoles;
+    if (!a || !(g.patch||{}).consoles) return '';
+    return '<details class="cons-ajuda"><summary>'+L(a.titulo)+'</summary>' +
+      (a.paras||[]).map(function(p){ return '<p>'+L(p)+'</p>'; }).join('') + '</details>';
+  }
+  function gradeIdiomas(versoes, pasta, tipo, destino, nota, g){
     if (arquivoUnico(versoes)) return cartaoUnico(versoes, pasta, tipo, destino, nota);
     return '<div class="patches">' + IDI.filter(function(x){ return !x[3] || (versoes||{})[x[0]]; }).map(function(x){
       var v = (versoes||{})[x[0]];
@@ -157,10 +183,21 @@
         return '<div class="pt-item vazio">'+cab+'<div class="aviso">' +
           L({pt:'ainda não existe',en:'does not exist yet',es:'todavía no existe'})+'</div></div>';
       }
-      if (destino) {
-        return '<div class="pt-item">'+cab +
+      /* idioma ainda em beta/alfa num jogo release (versoes.<idi>.nivel): sai pelo Patreon, como num jogo beta */
+      var dst = (g && v.nivel) ? destinoVersao(g, v) : destino;
+      var selo = (g && v.nivel) ? '<div class="nv-idi">'+L(v.nivel === 'alfa'
+          ? {pt:'Alfa no Patreon',en:'Alpha on Patreon',es:'Alfa en Patreon'}
+          : {pt:'Beta no Patreon',en:'Beta on Patreon',es:'Beta en Patreon'})+'</div>' : '';
+      if (v.consoles) {
+        return '<div class="pt-item">'+cab+selo +
+          '<div class="tam">'+tipo+' · '+e(v.tamanho)+'</div>' + quandoPatch(v) + blocoConsoles(g, v, pasta, dst) +
+          (dst ? '<a class="bt patreon" href="'+e(dst)+'" target="_blank" rel="noopener">♥ ' +
+            L({pt:'No Patreon',en:'On Patreon',es:'En Patreon'})+'</a>' : '') + '</div>';
+      }
+      if (dst) {
+        return '<div class="pt-item">'+cab+selo +
           '<div class="tam">'+tipo+' · '+e(v.tamanho)+'</div>' + quandoPatch(v) +
-          '<a class="bt patreon" href="'+e(destino)+'" target="_blank" rel="noopener">♥ ' +
+          '<a class="bt patreon" href="'+e(dst)+'" target="_blank" rel="noopener">♥ ' +
           L({pt:'No Patreon',en:'On Patreon',es:'En Patreon'})+'</a></div>';
       }
       return '<div class="pt-item">'+cab +
@@ -186,6 +223,11 @@
   function destinoPatch(g){
     if (g.nivel === 'release') return '';
     return g.patreon || ((D.content.patreon||{}).url) || 'https://www.patreon.com/patchclan';
+  }
+  /* o mesmo, por idioma: num jogo release, o idioma com `nivel` beta/alfa ainda sai pelo Patreon */
+  function destinoVersao(g, v){
+    if (v && v.nivel && v.nivel !== 'release') return g.patreon || ((D.content.patreon||{}).url) || 'https://www.patreon.com/patchclan';
+    return destinoPatch(g);
   }
   /* Manual e GUIA são o mesmo mecanismo: texto escrito em build/, lido no site, nos três
      idiomas, e que entra em toda versão do jogo. Nenhum dos dois se baixa — o PDF saiu do
@@ -251,7 +293,8 @@
      um idioma só aparece quando o arquivo dele existe. */
   function bandeiras(g){
     var v = (g.patch||{}).versoes||{};
-    var tem = IDI.filter(function(x){ return v[x[0]]; });
+    /* idioma ainda em beta num jogo release (versoes.<idi>.nivel) não acende bandeira ao lado do selo RELEASE */
+    var tem = IDI.filter(function(x){ return v[x[0]] && !v[x[0]].nivel; });
     if (!tem.length) return '';
     return '<span class="idiomas" role="list">' + tem.map(function(x){
       return '<span role="listitem" class="fl" title="'+txt(x[2],'en')+'">' + x[1] +
@@ -437,7 +480,8 @@
   }
   function patchAtualizado(g){
     var m = '', vs = (g.patch||{}).versoes||{};
-    Object.keys(vs).forEach(function(k){ var v = vs[k]; if (v && v.atualizado && v.atualizado > m) m = v.atualizado; });
+    Object.keys(vs).forEach(function(k){ var v = vs[k]; if (v && v.atualizado && v.atualizado > m) m = v.atualizado;
+      ((v && v.consoles)||[]).forEach(function(c){ if (c.atualizado && c.atualizado > m) m = c.atualizado; }); });
     ((g.patch||{}).extras||[]).forEach(function(v){ if (v.atualizado && v.atualizado > m) m = v.atualizado; });
     return m;
   }
@@ -659,7 +703,7 @@
                                         en:'While the project is open, the patch goes out through Patreon.',
                                         es:'Mientras el proyecto sigue abierto, el parche sale por Patreon.'})+'</b>' : '') +
         '</div>' +
-      (secao(g) === 'hacks' ? cartaoHack(g) : gradeIdiomas(g.patch.versoes, pastaPatch(g), e((g.patch||{}).tipo || 'IPS'), destinoPatch(g), (g.patch||{}).nota) + cartoesExtra(g)) +
+      (secao(g) === 'hacks' ? cartaoHack(g) : gradeIdiomas(g.patch.versoes, pastaPatch(g), e((g.patch||{}).tipo || 'IPS'), destinoPatch(g), (g.patch||{}).nota, g) + ajudaConsoles(g) + cartoesExtra(g)) +
       leituras(g);
     out += '</div></section>';
     out += secao(g) === 'hacks'

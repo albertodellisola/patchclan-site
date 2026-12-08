@@ -81,7 +81,9 @@ try {
       const chave = arquivo.replace(/\.[^.]+$/, '');
       const fonte = fontePub[chave] || fonteLocal[chave] || null;
       const md5Ficha = p.rom_md5 || (fonte && fonte.md5_original) || null;
-      const release = g.nivel === 'release';
+      /* nível por idioma (versoes.<idi>.nivel, 08/12/2026): idioma em beta num jogo release sai pelo Patreon */
+      const nivelIdi = idiomas.map(i => (p.versoes[i] || {}).nivel).find(Boolean);
+      const release = g.nivel === 'release' && !nivelIdi;
 
       /* bytes do patch: release = o que está em patches/ no ref publicado;
          beta/alfa = patches-privados/ local (o Storage recebe esse mesmo arquivo) */
@@ -100,7 +102,7 @@ try {
         chave,
         jogo: semEntidades(g.nome),
         tipo: g.tipo === 'hack' ? 'hack' : 'traducao',
-        nivel: g.nivel,
+        nivel: nivelIdi || g.nivel,
         versao: g.versao || null,
         idioma: idiomas.join('+'),
         idiomas,

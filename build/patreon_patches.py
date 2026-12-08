@@ -53,7 +53,8 @@ def gate_site(arquivos):
     entradas do diario quando um patch for atualizado"). Nenhum patch sobe para o link do Patreon
     (nem para patches/) sem o SITE PUBLICADO (origin/main, via git fetch; nunca a pasta local,
     que fica para trás) trazer, para AQUELE arquivo:
-      1. um jogo cuja ficha aponta para ele (patch.versoes[<idi>].arquivo == nome do arquivo);
+      1. um jogo cuja ficha aponta para ele (patch.versoes[<idi>].arquivo == nome do arquivo, ou uma versão de
+         console dele, patch.versoes[<idi>].consoles[].arquivo, com o md5 em `consoles` da entrada do diário);
       2. a entrada MAIS NOVA do diário daquele jogo que cobre o idioma com md5[<idi>] == md5 do
          arquivo — patch trocado = entrada nova no build/diario.mjs, sempre;
       3. a data ao lado do botão (versoes[<idi>].atualizado) igual à data dessa entrada.
@@ -81,14 +82,30 @@ def gate_site(arquivos):
             for v in o:
                 yield from jogos(v)
 
-    ref = {}
+    ref, ref_console = {}, {}
     for g in jogos(json.loads(m.group(1))):
         for idi, v in ((g.get('patch') or {}).get('versoes') or {}).items():
             if v and v.get('arquivo'):
                 ref.setdefault(v['arquivo'], []).append((g, idi, v))
+                # versão de console (patch.consoles, 08/12/2026): o md5 mora em `consoles` da entrada do diário
+                for c in v.get('consoles') or []:
+                    if c.get('arquivo') and c['arquivo'] != v['arquivo']:
+                        ref_console.setdefault(c['arquivo'], []).append((g, idi, c))
     erros = []
     for p in arquivos:
         md5 = hashlib.md5(p.read_bytes()).hexdigest()[:8]
+        if p.name in ref_console:
+            for g, idi, c in ref_console[p.name]:
+                ent = next((e for e in g.get('diario') or [] if p.name in (e.get('consoles') or {})), None)
+                if not ent:
+                    erros.append(f'{p.name}: versão de console de {g["slug"]}/{idi} sem entrada no diário publicado.')
+                elif ent['consoles'][p.name] != md5:
+                    erros.append(f'{p.name} (md5 {md5}): a entrada mais nova do diário que cita esta versão de console '
+                                 f'({ent.get("data")}) é de outro arquivo (md5 {ent["consoles"][p.name]}). Falta a entrada NOVA.')
+                elif c.get('atualizado') != ent.get('data'):
+                    erros.append(f'{p.name}: o site diz "atualizado {c.get("atualizado")}", mas a entrada do diário é de '
+                                 f'{ent.get("data")}: regerar o site.')
+            continue
         if p.name not in ref:
             erros.append(f'{p.name}: nenhum jogo do site publicado aponta para este arquivo (patch.versoes).')
             continue

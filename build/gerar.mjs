@@ -59,24 +59,61 @@ for (const g of JOGOS) {
   if (g.tipo != null && g.tipo !== 'hack') throw new Error(`${g.slug}: tipo "${g.tipo}" inválido — omita (tradução) ou use 'hack'`);
 }
 
-const PASTA_PATCH = g => (g.nivel === 'release' ? 'patches' : 'patches-privados');
+/* NÍVEL POR IDIOMA (08/12/2026, After Armageddon Gaiden: release em inglês, português e espanhol ainda em
+   beta). `versoes.<idi>.nivel` ('beta' | 'alfa') só vale em jogo release: o arquivo desse idioma mora em
+   patches-privados/ e o botão leva ao Patreon, como num jogo beta. Sem o campo, o idioma tem o nível do jogo. */
+const nivelVersao = (g, v) => (v && v.nivel) || g.nivel;
+const PASTA_PATCH = (g, v) => (nivelVersao(g, v) === 'release' ? 'patches' : 'patches-privados');
+const tamanhoDe = f => { const b = fs.statSync(f).size; return b < 1024 ? b + ' B' : Math.round(b / 1024) + ' KB'; };
+for (const g of JOGOS) for (const [idi, v] of Object.entries(g.patch.versoes)) {
+  if (!v || v.nivel == null) continue;
+  if (!['beta', 'alfa'].includes(v.nivel)) throw new Error(`${g.slug}/${idi}: nivel "${v.nivel}" inválido no idioma — use 'beta' ou 'alfa'`);
+  if (g.nivel !== 'release') throw new Error(`${g.slug}/${idi}: nível por idioma só em jogo release (o jogo inteiro está "${g.nivel}")`);
+}
+/* UMA VERSÃO POR CONSOLE (`patch.consoles`, 08/12/2026, pedido do dono para o After Armageddon Gaiden): jogo de CD
+   cujo disco só dá boot no console da região dele. Cada console é { id, nome: {pt,en,es}, sufixo? }; o que não tem
+   sufixo é o próprio arquivo do idioma (a região original do disco), os outros são <arquivo sem .ips><sufixo>.ips,
+   na MESMA pasta do idioma. Todos se aplicam sobre a mesma ROM da ficha; só muda o início do disco. */
+const arquivoConsole = (v, c) => (c.sufixo ? v.arquivo.replace(/(\.[^.]+)$/, c.sufixo + '$1') : v.arquivo);
+for (const g of JOGOS) {
+  const cs = g.patch.consoles;
+  if (cs == null) continue;
+  const quem = `${g.slug}: patch.consoles`;
+  if (!Array.isArray(cs) || cs.length < 2) throw new Error(`${quem} — lista com 2 consoles ou mais`);
+  if (cs.filter(c => !c.sufixo).length !== 1) throw new Error(`${quem} — exatamente um console sem sufixo (o do arquivo do idioma)`);
+  if (new Set(cs.map(c => c.id)).size !== cs.length) throw new Error(`${quem} — id repetido`);
+  for (const c of cs) for (const l of ['pt', 'en', 'es']) {
+    if (!(c.id && c.nome && String(c.nome[l] || '').trim())) throw new Error(`${quem} — console ${c.id || '?'} sem nome.${l}`);
+  }
+}
 /* Sem patches-privados/ (worktree sem o link) o laço abaixo zera a versão de todo beta/alfa
    em silêncio e o botão some do site — foi ao ar assim em 19/09/2026, 18 jogos sem botão. */
-if (JOGOS.some(g => g.nivel !== 'release') && !fs.existsSync(path.join(RAIZ, 'patches-privados'))) {
+if (JOGOS.some(g => g.nivel !== 'release' || Object.values(g.patch.versoes).some(v => v && v.nivel)) &&
+    !fs.existsSync(path.join(RAIZ, 'patches-privados'))) {
   throw new Error('patches-privados/ não existe aqui — numa worktree: ln -s ~/patchclan-site/patches-privados patches-privados');
 }
 for (const g of JOGOS) {
   for (const [idi, v] of Object.entries(g.patch.versoes)) {
     if (!v) continue;
+    const nv = nivelVersao(g, v), arqs = [v.arquivo, ...(g.patch.consoles || []).filter(c => c.sufixo).map(c => arquivoConsole(v, c))];
     /* Guarda: patch de projeto inacabado dentro de patches/ vaza para o repositorio
        publico e o gate do Patreon vira enfeite. Falhar alto e melhor que vazar. */
-    if (g.nivel !== 'release' && fs.existsSync(path.join(RAIZ, 'patches', v.arquivo))) {
-      throw new Error(`${g.slug} e "${g.nivel}", mas patches/${v.arquivo} existe — mova para patches-privados/`);
+    for (const a of arqs) {
+      if (nv !== 'release' && fs.existsSync(path.join(RAIZ, 'patches', a))) {
+        throw new Error(`${g.slug}/${idi} e "${nv}", mas patches/${a} existe — mova para patches-privados/`);
+      }
     }
-    const f = path.join(RAIZ, PASTA_PATCH(g), v.arquivo);
+    const f = path.join(RAIZ, PASTA_PATCH(g, v), v.arquivo);
     if (!fs.existsSync(f)) { g.patch.versoes[idi] = null; continue; }
-    const b = fs.statSync(f).size;   /* patch de conserto tem bytes, não KB: 73 B viraria "0 KB" */
-    v.tamanho = b < 1024 ? b + ' B' : Math.round(b / 1024) + ' KB';
+    v.tamanho = tamanhoDe(f);   /* patch de conserto tem bytes, não KB: 73 B viraria "0 KB" */
+    if (g.patch.consoles) {
+      /* console sem arquivo para o site, em vez de sumir em silêncio (a mesma regra do extra) */
+      v.consoles = g.patch.consoles.map(c => {
+        const arquivo = arquivoConsole(v, c), fc = path.join(RAIZ, PASTA_PATCH(g, v), arquivo);
+        if (!fs.existsSync(fc)) throw new Error(`${g.slug}/${idi}: a versão do console ${c.id} (${arquivo}) não existe em ${PASTA_PATCH(g, v)}/`);
+        return { id: c.id, arquivo, tamanho: tamanhoDe(fc) };
+      });
+    }
   }
 }
 /* Patch EXTRA de um idioma (ficha `patch.extras`, 27/10/2026): um segundo arquivo do mesmo idioma, com
@@ -121,12 +158,16 @@ for (const g of JOGOS) {
     for (const a of Object.keys(x.extras || {})) {
       if (!(g.patch.extras || []).some(v => v.arquivo === a)) throw new Error(`${quem}: o extra "${a}" não está na ficha`);
     }
+    for (const a of Object.keys(x.consoles || {})) {
+      const da = Object.values(g.patch.versoes).some(v => v && (v.consoles || []).some(c => c.arquivo === a && c.arquivo !== v.arquivo));
+      if (!da) throw new Error(`${quem}: a versão de console "${a}" não está na ficha (patch.consoles)`);
+    }
   });
   for (const [idi, v] of Object.entries(g.patch.versoes)) {
     if (!v) continue;
     const ult = ds.find(x => (x.idiomas || []).includes(idi));
     if (!ult) throw new Error(`${g.slug}: o patch ${idi} não tem entrada no diário — de quando ele é?`);
-    const atual = md5_8(path.join(RAIZ, PASTA_PATCH(g), v.arquivo));
+    const atual = md5_8(path.join(RAIZ, PASTA_PATCH(g, v), v.arquivo));
     const dito = (ult.md5 || {})[idi];
     if (dito !== atual) {
       throw new Error(`${g.slug}: o patch ${idi} (${v.arquivo}, md5 ${atual}) não é o da entrada de ${ult.data} do diário` +
@@ -134,6 +175,19 @@ for (const g of JOGOS) {
         ` com data, o que mudou nos três idiomas e md5: { ${idi}: '${atual}' }.`);
     }
     v.atualizado = ult.data;
+    /* Versão de console: o md5 vai em `consoles: { '<arquivo>': '<md5>' }` da entrada, e a entrada que a cita tem de ser a
+       do patch do idioma ou uma mais nova — patch do idioma trocado sem refazer as versões de console não gera. */
+    for (const c of v.consoles || []) {
+      if (c.arquivo === v.arquivo) { c.atualizado = v.atualizado; continue; }
+      const uc = ds.find(x => (x.consoles || {})[c.arquivo]);
+      const mc = md5_8(path.join(RAIZ, PASTA_PATCH(g, v), c.arquivo));
+      if (!uc || uc.consoles[c.arquivo] !== mc || ds.indexOf(uc) > ds.indexOf(ult)) {
+        throw new Error(`${g.slug}: a versão de console ${c.arquivo} (md5 ${mc}) não é a da entrada mais nova do diário que a cita` +
+          ` (${uc ? uc.data + ', md5 ' + uc.consoles[c.arquivo] : 'nenhuma'}), ou é mais velha que o patch ${idi} (${ult.data}).` +
+          ` Refazer as versões de console sobre o patch atual e pôr na entrada: consoles: { '${c.arquivo}': '${mc}' }.`);
+      }
+      c.atualizado = uc.data;
+    }
   }
   /* o extra segue a mesma regra, com o md5 em `extras: { '<arquivo>': '<md5>' }` da entrada */
   for (const v of g.patch.extras || []) {

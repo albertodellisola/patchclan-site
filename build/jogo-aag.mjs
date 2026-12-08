@@ -32,7 +32,39 @@ export const AAG = {
   },
   numeros: [],
   grupos: [],
-  patch: { versoes: { en: { arquivo: 'after-armageddon-gaiden-en.ips' }, pt: { arquivo: 'after-armageddon-gaiden-pt.ips' }, es: { arquivo: 'after-armageddon-gaiden-es.ips' } }, rom: 'After Armageddon Gaiden - Majuu Toushouden Eclipse (Japan) (Track 01).bin', rom_md5: '2d9bf2a5f2af1163dc466e9e8bfeb89e' },
+  patch: {
+    /* Inglês em release; português e espanhol seguem em beta, pelo Patreon (nível por idioma, 08/12/2026). */
+    versoes: { en: { arquivo: 'after-armageddon-gaiden-en.ips' },
+               pt: { arquivo: 'after-armageddon-gaiden-pt.ips', nivel: 'beta' },
+               es: { arquivo: 'after-armageddon-gaiden-es.ips', nivel: 'beta' } },
+    /* Uma versão por console (dono, 15/11 e 08/12/2026: «escolher no site como ela quer baixar o patch, pra rodar no sega
+       cd americano, japones ou europeu»). O arquivo de cada idioma é o do Mega-CD japonês; -usa e -europe levam o bloco de
+       abertura da região no setor 0 e um salto de volta ao código japonês no setor 10, com EDC/ECC refeitos
+       (~/scd-universal/aag/gerar.py). Cada BIOS só aceita a trilha da sua região (testa_boot.py, 9 de 9). */
+    consoles: [
+      { id: 'usa', nome: bi('Sega CD (EUA)', 'Sega CD (USA)', 'Sega CD (EE. UU.)'), sufixo: '-usa' },
+      { id: 'japan', nome: bi('Mega-CD (Japão)', 'Mega-CD (Japan)', 'Mega-CD (Japón)') },
+      { id: 'europe', nome: bi('Mega-CD (Europa)', 'Mega-CD (Europe)', 'Mega-CD (Europa)'), sufixo: '-europe' }
+    ],
+    ajuda_consoles: {
+      titulo: bi('Qual é o meu console?', 'Which console is mine?', '¿Cuál es mi consola?'),
+      paras: [
+        bi('Nos Estados Unidos ele se chama Sega CD; no Japão e na Europa, Mega-CD. Cada console só aceita o disco da sua região: se o jogo não iniciar, confira se o arquivo é o do seu console.',
+           'In the United States it is called Sega CD; in Japan and Europe, Mega-CD. Each console only accepts a disc from its own region: if the game will not start, check that the file matches your console.',
+           'En Estados Unidos se llama Sega CD; en Japón y Europa, Mega-CD. Cada consola solo acepta el disco de su región: si el juego no arranca, comprueba que el archivo sea el de tu consola.'),
+        bi('Os três se aplicam sobre a mesma Track 01 da imagem do disco japonês, a ROM indicada acima. Não mexa nas faixas de áudio nem no arquivo .cue, o índice do disco.',
+           'All three apply to the same Track 01 of the Japanese disc image, the ROM named above. Leave the audio tracks and the .cue file, the disc\'s index, as they are.',
+           'Los tres se aplican sobre la misma Track 01 de la imagen del disco japonés, la ROM indicada arriba. No toques las pistas de audio ni el archivo .cue, el índice del disco.'),
+        bi('No emulador, use o arquivo da região de console configurada nele. A versão do Mega-CD japonês é o mesmo patch de antes.',
+           'On an emulator, pick the file for the console region it is set to. The Japanese Mega-CD version is the same patch as before.',
+           'En un emulador, usa el archivo de la región de consola configurada en él. La versión del Mega-CD japonés es el mismo parche de antes.'),
+        bi('As versões americana e europeia foram testadas no emulador Genesis Plus GX, com o BIOS de cada região; num console de verdade, ainda não.',
+           'The American and European versions were tested in the Genesis Plus GX emulator, with each region\'s BIOS; not yet on a real console.',
+           'Las versiones estadounidense y europea se probaron en el emulador Genesis Plus GX, con la BIOS de cada región; en una consola real, todavía no.')
+      ]
+    },
+    rom: 'After Armageddon Gaiden - Majuu Toushouden Eclipse (Japan) (Track 01).bin', rom_md5: '2d9bf2a5f2af1163dc466e9e8bfeb89e'
+  },
   fotos: [
     { f: 'aag/01-titulo.png', t: bi('Tela de título', 'Title screen', 'Pantalla de título'),
       c: bi('O logotipo redesenhado em inglês: <code>AFTER ARMAGEDDON GAIDEN</code> em azul e vermelho, com a espada, e <code>Majuu Toushouden ECLIPSE</code> em laranja. Ele entra com a animação de fábrica.',
