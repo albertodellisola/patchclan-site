@@ -13,7 +13,7 @@ export const AAG = {
   publisher: 'Sega', dev: 'Pandora Box', ano: 1994, data: '11/11/1994',
   sistema: 'Mega-CD', mapper: 'CD-ROM · faixa 1 de dados (78 arquivos ISO 9660, programas 68000 carregados na Word RAM) + 38 faixas de áudio',
   categoria: bi('Tradução', 'Translation', 'Traducción'),
-  nivel: 'beta',
+  nivel: 'release',
   capa: 'aag/00-capa-patreon.jpg',
   patreon: 'https://www.patreon.com/patchclan/posts/after-armageddon-171677014',
   linha: bi('Os humanos sobreviveram ao fim do mundo como gado, e você joga com cinco dos demônios que o dominam: RPG de Mega-CD de 1994 que nunca saiu do Japão.',

@@ -66,7 +66,7 @@ const APELO = [
   LINKBATTLER, /* 30/09/2026, beta; vai por DESDE */
   TAEKWONDO,  /* 03/10/2026, release v1.0 EN+ES (build b651ff2b); vai por DESDE */
   FJ1         /* 05/10/2026, beta Definitive Edition v2.0 build 1 (EN/PT/ES, sobre a v1.03 do BlackPaladin); vai por DESDE */,
-  AAG         /* 07/10/2026, beta v0.1 build 1 (EN/PT/ES juntas, Mega-CD); vai por DESDE */,
+  AAG         /* 07/10/2026, beta v0.1 build 1 (EN/PT/ES juntas, Mega-CD); 08/12/2026 RELEASE 1.0 EN; vai por DESDE */,
   DB3_FIX     /* 16/10/2026, o 3º Hacks/Fixes: os 8 defeitos do cartucho do Dragon Ball 3 (tipo 'hack': só aparece nessa aba) */,
   MAKAMAKA    /* 19/10/2026, beta v0.1 EN (build fce2c319): tradução + bugs do cartucho; vai por DESDE */,
   NEKOZAMURAI /* 22/10/2026, alfa v0.1 EN (os 3 discos num zip de 3 xdelta, md5 f2250142): o 1º PlayStation; vai por DESDE */,
@@ -90,6 +90,7 @@ const POSTO = { release: 0, beta: 1, alfa: 2 };
    Sem a linha, o gerar.mjs para com erro, e o jogo não cai num lugar qualquer. */
 const DESDE = {
   /* release */
+  'after-armageddon-gaiden':       '2026-12-08T11:43',
   'super-robot-wars-link-battler': '2026-11-24T13:30',
   'tom-sawyer':                    '2026-11-21T20:50',
   'captain-tsubasa':               '2026-11-08T09:53',
@@ -117,7 +118,6 @@ const DESDE = {
   'digimon-xros-wars-blue':        '2026-10-24T12:01',
   'maka-maka':                     '2026-10-19T14:00',
   'shining-force-gaiden':          '2026-10-17T07:20',
-  'after-armageddon-gaiden':       '2026-10-07T03:42',
   'ninja-burai-densetsu':          '2026-10-04T00:26',
   'super-robot-wars-64':           '2026-09-27T10:07',
   'slam-dunk':                     '2026-09-25T08:10',
