@@ -267,7 +267,8 @@ for (const g of JOGOS) {
 
 
 const head  = fs.readFileSync(path.join(RAIZ, 'build/head.html'), 'utf8') + '\n<style>/* detonado do Dragon Ball 3 (build/db3-detonado.css) */\n' + fs.readFileSync(path.join(RAIZ, 'build/db3-detonado.css'), 'utf8') + '</style>\n' +
-  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800;900&family=M+PLUS+Rounded+1c:wght@500;700;800&family=DotGothic16&display=swap">\n<style>/* detonado do Tom Sawyer (build/tom-detonado.css, escopado em .dztom) */\n' + fs.readFileSync(path.join(RAIZ, 'build/tom-detonado.css'), 'utf8') + '</style>\n';
+  '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;500;700;800;900&family=M+PLUS+Rounded+1c:wght@500;700;800&family=DotGothic16&display=swap">\n<style>/* detonado do Tom Sawyer (build/tom-detonado.css, escopado em .dztom) */\n' + fs.readFileSync(path.join(RAIZ, 'build/tom-detonado.css'), 'utf8') + '</style>\n' +
+  '<style>/* detonado do After Armageddon Gaiden (build/aag-detonado.css, escopado em .dzaag; gerado por ~/aag-detonado/extras/gera_mjs.py) */\n' + fs.readFileSync(path.join(RAIZ, 'build/aag-detonado.css'), 'utf8') + '</style>\n';
 const corpo = fs.readFileSync(path.join(RAIZ, 'build/corpo.html'), 'utf8');
 
 /* prints por idioma: shots/<jogo>/<idi>/<arquivo> e a variante de shots/<jogo>/<arquivo>.

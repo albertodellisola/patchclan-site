@@ -23,6 +23,7 @@ import { GUIA_TOM } from './guia-tom.mjs';    // gerado por localizacao-de-manua
 import { GUIA_FJ2 } from './guia-fj2.mjs';   // gerado por ~/fj2-hack/site_docs/montar.py
 import { GUIA_SEPTENTRION } from './guia-septentrion.mjs';   // gerado por ~/septentrion-hack/site_docs/montar.py
 import { GUIA_DB3 } from './guia-db3.mjs';   // gerado por ~/db3-detonado/extras/gera_mjs.py
+import { GUIA_AAG } from './guia-aag.mjs';   // gerado por ~/aag-detonado/extras/gera_mjs.py
 
 export const GUIAS = {
   'magic-knight-rayearth-2': GUIA_MKR2,
@@ -32,4 +33,5 @@ export const GUIAS = {
   'tom-sawyer': GUIA_TOM,
   'septentrion': GUIA_SEPTENTRION,
   'dragon-ball-3': GUIA_DB3,
+  'after-armageddon-gaiden': GUIA_AAG,
 };
