@@ -20,6 +20,16 @@
    Por quê: a data ao lado do botão só vale se acompanhar o arquivo; uma data que não expira
    quando o patch muda diria "atualizado em" uma coisa que já não é a que se baixa. */
 export const DIARIO = {
+  'murder-club': [
+    { data:"2026-12-12", versao:"v1.0", idiomas:["en", "pt", "es"], md5:{"en": "b21e2327", "pt": "b5b4f4d1", "es": "a04bf4d2"},
+      titulo:{"pt": "Murder Club sai em release, em inglês, português e espanhol", "en": "Murder Club released in English, Portuguese and Spanish", "es": "Murder Club sale en versión final, en inglés, portugués y español"},
+      texto:{"pt": "Os 2.102 textos de cada idioma foram revisados contra o japonês, e a ROM passou de 256 para 512 KB. Cada idioma foi jogado do começo ao fim, com a tela do Patch Clan antes do título.", "en": "All 2,102 texts in each language were checked against the Japanese, and the ROM grew from 256 to 512 KB. Each language was played from start to finish, with the Patch Clan screen before the title.", "es": "Los 2.102 textos de cada idioma se revisaron contra el japonés, y la ROM pasó de 256 a 512 KB. Cada idioma se jugó de principio a fin, con la pantalla de Patch Clan antes del título."} },
+  ],
+  'business-wars': [
+    { data:"2026-12-12", versao:"v1.0", idiomas:["en", "pt", "es"], md5:{"en": "ef83ecd4", "pt": "aef4b77b", "es": "1bd3048b"},
+      titulo:{"pt": "Business Wars sai em release, em inglês, português e espanhol", "en": "Business Wars released in English, Portuguese and Spanish", "es": "Business Wars sale en versión final, en inglés, portugués y español"},
+      texto:{"pt": "Diálogos e menus de comando estão traduzidos nos três idiomas, numa caixa de 24 letras por linha, com a tela do Patch Clan antes do título. Cada idioma foi jogado do começo ao fim.", "en": "Dialogue and command menus are translated in all three languages, in a text box with 24 letters per line, with the Patch Clan screen before the title. Each language was played from start to finish.", "es": "Diálogos y menús de comandos están traducidos en los tres idiomas, en una caja de 24 letras por línea, con la pantalla de Patch Clan antes del título. Cada idioma se jugó de principio a fin."} },
+  ],
   'dragon-ball-z-super-gokuden-kakusei-hen': [
     { data:"2026-12-04", versao:"BETA v0.2", idiomas:["es"], md5:{"es": "aba471d8"},
       titulo:{"pt": "Kakusei-hen em espanhol: beta atualizado, com o texto revisado", "en": "Kakusei-hen in Spanish: beta updated, with the revised text", "es": "Kakusei-hen en español: beta actualizado, con el texto revisado"},

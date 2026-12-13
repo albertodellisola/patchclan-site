@@ -78,4 +78,6 @@ export const ETAPAS = {
   'digimon-xros-wars-blue':    l(F, F, F, A, A),  // BETA v0.1 EN build aed76ac3 (24/10): 15.977 textos traduzidos e vistos na tela, revisão e leitura de 352 telas fechadas; 4 telas de cobertura e 11 de menu dispensadas só para o beta; ZERAR aberto; sem longplay
   'digimon-xros-wars-red':     l(F, F, F, A, A),  // BETA v0.1 EN build d34ca37d (24/10): 15.977 textos, leitura de 410 telas fechada; mesmas dispensas; ZERAR aberto; sem longplay
   'after-armageddon-gaiden':   l(F, F, F, F, F, F),  // RELEASE 1.0 EN d71fac15 (IPS cb8a7a0f, 08/12/2026): longplay A EN gravada, leitura fechada; PT/ES seguem beta no Patreon
+  'business-wars':             l(F, F, F, F, F, F),  // RELEASE v1.0 EN/PT/ES builds 898cc99e/f2ef9319/21a35caf (IPS ef83ecd4/aef4b77b/1bd3048b, 12/12/2026): diagnóstico PUBLICA RELEASE nas 3 (zerada do power-on, leitura fechada, Tela PC aprovada), longplay A EN/PT/ES gravada
+  'murder-club':               l(F, F, F, F, F, F),  // RELEASE v1.0 EN/PT/ES builds 3201a916/073c0a72/fcebbd81 (IPS b21e2327/b5b4f4d1/a04bf4d2, 12/12/2026): diagnóstico PUBLICA RELEASE nas 3, longplay A até o fim de verdade carimbada nas 3 (CONF-1212b)
 };

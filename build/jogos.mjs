@@ -44,6 +44,8 @@ import { RAHMENMAN } from './jogo-rahmenman.mjs';
 import { GENPEI } from './jogo-genpei.mjs';
 import { KAKUSEI } from './jogo-kakusei.mjs';
 import { YYH2 } from './jogo-yyh2.mjs';
+import { BUSINESSWARS } from './jogo-businesswars.mjs';
+import { MURDERCLUB } from './jogo-murderclub.mjs';
 
 /* Só a ordem de apelo ao público. O estado NÃO se declara aqui. */
 
@@ -77,7 +79,9 @@ const APELO = [
   RAHMENMAN /* 07/11/2026, beta v0.9 EN/PT/ES (builds b356bb9a/7bbca364/7af31090); vai por DESDE */,
   GENPEI /* 01/12/2026, beta v0.1 EN (build c2affae4, IPS a76dfe88); vai por DESDE */,
   KAKUSEI /* 02/12/2026, beta v0.1 PT (build 43830497, IPS 187533e8); vai por DESDE */,
-  YYH2 /* 04/12/2026, beta v0.1 EN/PT/ES (builds bb482b11 e outras; IPS b08f3d8e/4650398f/8ba801e3); vai por DESDE */
+  YYH2, /* 04/12/2026, beta v0.1 EN/PT/ES (builds bb482b11 e outras; IPS b08f3d8e/4650398f/8ba801e3); vai por DESDE */
+  BUSINESSWARS, /* 12/12/2026, release v1.0 EN/PT/ES (builds 898cc99e/f2ef9319/21a35caf; IPS ef83ecd4/aef4b77b/1bd3048b); vai por DESDE */
+  MURDERCLUB /* 12/12/2026, release v1.0 EN/PT/ES (builds 3201a916/073c0a72/fcebbd81; IPS b21e2327/b5b4f4d1/a04bf4d2); vai por DESDE */
 ];
 
 const POSTO = { release: 0, beta: 1, alfa: 2 };
@@ -90,6 +94,8 @@ const POSTO = { release: 0, beta: 1, alfa: 2 };
    Sem a linha, o gerar.mjs para com erro, e o jogo não cai num lugar qualquer. */
 const DESDE = {
   /* release */
+  'murder-club':                   '2026-12-12T22:58',
+  'business-wars':                 '2026-12-12T22:57',
   'after-armageddon-gaiden':       '2026-12-08T11:43',
   'super-robot-wars-link-battler': '2026-11-24T13:30',
   'tom-sawyer':                    '2026-11-21T20:50',
